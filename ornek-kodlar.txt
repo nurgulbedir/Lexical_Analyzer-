@@ -1,0 +1,281 @@
+===============================================
+ÖRNEK 1: Basit Program
+===============================================
+#include <stdio.h>
+
+int main() {
+    int x = 10;
+    int y = 20;
+    int sum = x + y;
+    printf("Toplam: %d\n", sum);
+    return 0;
+}
+
+
+===============================================
+ÖRNEK 2: Makro ve Yorumlar
+===============================================
+#include <stdio.h>
+#define MAX_SIZE 100
+#define PI 3.14159
+
+// Bu bir tek satırlı yorum
+int main() {
+    /* Bu çok satırlı
+       bir yorum */
+    
+    int x = 10;
+    float y = 3.14;
+    char name[] = "Merhaba Dünya";
+    char ch = 'A';
+    
+    // Makro kullanımı
+    int arr[MAX_SIZE];
+    float area = PI * x * x;
+    
+    if (x > 5) {
+        printf("%s\n", name);
+        printf("Karakter: %c\n", ch);
+    } else {
+        printf("x değeri küçük\n");
+    }
+    
+    for (int i = 0; i < 10; i++) {
+        printf("%d ", i);
+    }
+    
+    return 0;
+}
+
+
+===============================================
+ÖRNEK 3: Fonksiyon ve Döngüler
+===============================================
+#include <stdio.h>
+
+// Fonksiyon tanımı
+int topla(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int x = 5;
+    int y = 10;
+    int sonuc = topla(x, y);
+    
+    // While döngüsü
+    int i = 0;
+    while (i < 5) {
+        printf("Sayi: %d\n", i);
+        i++;
+    }
+    
+    // For döngüsü
+    for (int j = 0; j < 3; j++) {
+        printf("Dongu: %d\n", j);
+    }
+    
+    // If-else yapısı
+    if (sonuc > 10) {
+        printf("Sonuc buyuk\n");
+    } else if (sonuc == 10) {
+        printf("Sonuc esit\n");
+    } else {
+        printf("Sonuc kucuk\n");
+    }
+    
+    return 0;
+}
+
+
+===============================================
+ÖRNEK 4: Array ve String İşlemleri
+===============================================
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    // Array tanımlama
+    int sayilar[5] = {1, 2, 3, 4, 5};
+    
+    // String tanımlama
+    char isim[] = "Ahmet";
+    char soyisim[] = "Yılmaz";
+    
+    // Array işlemleri
+    for (int i = 0; i < 5; i++) {
+        printf("Sayi[%d] = %d\n", i, sayilar[i]);
+    }
+    
+    // String işlemleri
+    printf("Isim: %s\n", isim);
+    printf("Soyisim: %s\n", soyisim);
+    
+    // Karakter işlemleri
+    char harf = 'A';
+    printf("Harf: %c\n", harf);
+    
+    return 0;
+}
+
+
+===============================================
+ÖRNEK 5: Switch-Case ve Operatörler
+===============================================
+#include <stdio.h>
+
+int main() {
+    int secim = 2;
+    int a = 10;
+    int b = 5;
+    
+    // Switch-case yapısı
+    switch (secim) {
+        case 1:
+            printf("Toplama: %d\n", a + b);
+            break;
+        case 2:
+            printf("Cikarma: %d\n", a - b);
+            break;
+        case 3:
+            printf("Carpma: %d\n", a * b);
+            break;
+        case 4:
+            printf("Bolme: %d\n", a / b);
+            break;
+        default:
+            printf("Gecersiz secim\n");
+    }
+    
+    // Karşılaştırma operatörleri
+    if (a == 10) printf("a esit 10\n");
+    if (a != 5) printf("a esit degil 5\n");
+    if (a > 5) printf("a buyuk 5\n");
+    if (a < 20) printf("a kucuk 20\n");
+    if (a >= 10) printf("a buyuk esit 10\n");
+    if (a <= 10) printf("a kucuk esit 10\n");
+    
+    // Mantıksal operatörler
+    if (a > 5 && b > 3) printf("Her iki kosul dogru\n");
+    if (a > 15 || b > 3) printf("En az bir kosul dogru\n");
+    if (!(a < 5)) printf("a 5'ten kucuk degil\n");
+    
+    return 0;
+}
+
+
+===============================================
+ÖRNEK 6: Struct ve Pointer
+===============================================
+#include <stdio.h>
+
+// Struct tanımı
+struct Ogrenci {
+    int numara;
+    char isim[50];
+    float not;
+};
+
+int main() {
+    // Struct kullanımı
+    struct Ogrenci ogr1;
+    ogr1.numara = 123;
+    strcpy(ogr1.isim, "Ali");
+    ogr1.not = 85.5;
+    
+    printf("Ogrenci No: %d\n", ogr1.numara);
+    printf("Ogrenci Ad: %s\n", ogr1.isim);
+    printf("Ogrenci Not: %.2f\n", ogr1.not);
+    
+    // Pointer kullanımı
+    int x = 10;
+    int *ptr = &x;
+    
+    printf("x degeri: %d\n", x);
+    printf("x adresi: %p\n", &x);
+    printf("ptr degeri: %d\n", *ptr);
+    
+    return 0;
+}
+
+
+===============================================
+ÖRNEK 7: Karmaşık Makrolar ve Ön İşlemci
+===============================================
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define KARE(x) ((x) * (x))
+#define TOPLA(a, b) ((a) + (b))
+
+#ifdef DEBUG
+    #define DEBUG_PRINT(x) printf("DEBUG: %d\n", x)
+#else
+    #define DEBUG_PRINT(x)
+#endif
+
+int main() {
+    int x = 10;
+    int y = 20;
+    
+    printf("MAX: %d\n", MAX(x, y));
+    printf("MIN: %d\n", MIN(x, y));
+    printf("KARE: %d\n", KARE(x));
+    printf("TOPLA: %d\n", TOPLA(x, y));
+    
+    DEBUG_PRINT(x);
+    
+    return 0;
+}
+
+
+===============================================
+ÖRNEK 8: Matematiksel İşlemler
+===============================================
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    // Farklı sayı tipleri
+    int tam_sayi = 42;
+    float ondalik = 3.14159;
+    double hassas = 2.718281828;
+    
+    // Matematiksel işlemler
+    int toplam = 10 + 20;
+    int fark = 30 - 15;
+    int carpim = 5 * 6;
+    int bolum = 20 / 4;
+    int mod = 17 % 5;
+    
+    // Üstel sayılar
+    double e_5 = 1.5e5;
+    double e_negatif = 2.3e-3;
+    
+    printf("Tam sayi: %d\n", tam_sayi);
+    printf("Ondalik: %.5f\n", ondalik);
+    printf("Hassas: %.9lf\n", hassas);
+    
+    printf("Toplam: %d\n", toplam);
+    printf("Fark: %d\n", fark);
+    printf("Carpim: %d\n", carpim);
+    printf("Bolum: %d\n", bolum);
+    printf("Mod: %d\n", mod);
+    
+    printf("Ustel (e5): %e\n", e_5);
+    printf("Ustel (e-3): %e\n", e_negatif);
+    
+    // Matematik fonksiyonları
+    double karekok = sqrt(16.0);
+    double kuvvet = pow(2.0, 3.0);
+    double mutlak = fabs(-42.5);
+    
+    printf("Karekok: %.2f\n", karekok);
+    printf("Kuvvet: %.2f\n", kuvvet);
+    printf("Mutlak: %.2f\n", mutlak);
+    
+    return 0;
+}
+

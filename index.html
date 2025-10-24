@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexical Analyzer - Tokenizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>🔍 Lexical Analyzer (DFA Tabanlı Tokenizer)</h1>
+                    <p class="subtitle">Kaynak kodunuzu analiz edin ve token'lara ayırın</p>
+                </div>
+                <div class="header-right">
+                    <div class="profile-card-compact">
+                        <a href="https://linktr.ee/nurgulbedir" target="_blank" class="profile-image-link">
+                            <img src="https://github.com/nurgulbedir.png" alt="Nurgul Bedir" class="profile-image-compact">
+                        </a>
+                        <div class="profile-info-compact">
+                            <div class="profile-name-compact">Nurgul Bedir</div>
+                            <div class="profile-title-compact">Computer Engineering Student</div>
+                            <div class="profile-title-compact">Organizer at GDG Elazig</div>
+                            <div class="profile-title-compact">Ex GDSC Lead</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sol Panel: Kod Girişi -->
+            <div class="input-section">
+                <div class="section-header">
+                    <h2>📝 Kaynak Kod</h2>
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="analyzeCode()">
+                            <span class="icon">⚡</span> Analiz Et
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearCode()">
+                            <span class="icon">🗑️</span> Temizle
+                        </button>
+                        <button class="btn btn-secondary" onclick="loadExample()">
+                            <span class="icon">📄</span> Örnek Yükle
+                        </button>
+                    </div>
+                </div>
+                <textarea id="sourceCode" placeholder="Kaynak kodunuzu buraya yazın...&#10;&#10;Örnek:&#10;int main() {&#10;    int x = 10;&#10;    return 0;&#10;}"></textarea>
+                <div class="stats" id="inputStats">
+                    <span>Satır: 0</span>
+                    <span>Karakter: 0</span>
+                </div>
+            </div>
+
+            <!-- Sağ Panel: Sonuçlar -->
+            <div class="results-section">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('tokens')">
+                        <span class="icon">🎯</span> Token'lar
+                    </button>
+                    <button class="tab" onclick="showTab('macros')">
+                        <span class="icon">⚙️</span> Makrolar
+                    </button>
+                    <button class="tab" onclick="showTab('errors')">
+                        <span class="icon">⚠️</span> Hatalar
+                    </button>
+                </div>
+
+                <!-- Token'lar Tab'ı -->
+                <div id="tokensTab" class="tab-content active">
+                    <div class="table-container">
+                        <table id="tokensTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Token Tipi</th>
+                                    <th>Lexeme</th>
+                                    <th>Satır</th>
+                                    <th>Sütun</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tokensBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        <p>👆 Yukarıdaki kodu analiz etmek için "Analiz Et" butonuna tıklayın</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="summary" id="tokenSummary">
+                        <div class="summary-item">
+                            <span class="label">Toplam Token:</span>
+                            <span class="value">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="label">Benzersiz Tip:</span>
+                            <span class="value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Makrolar Tab'ı -->
+                <div id="macrosTab" class="tab-content">
+                    <div class="info-section">
+                        <h3>📌 Tanımlı Makrolar</h3>
+                        <div id="macrosList">
+                            <p class="empty-state">Henüz makro tanımlanmamış</p>
+                        </div>
+                    </div>
+                    <div class="info-section">
+                        <h3>📚 Include Dosyaları</h3>
+                        <div id="includesList">
+                            <p class="empty-state">Henüz include dosyası yok</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hatalar Tab'ı -->
+                <div id="errorsTab" class="tab-content">
+                    <div id="errorsList">
+                        <p class="empty-state">✅ Hata bulunamadı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ön İşlem Sonrası Kod -->
+        <div class="processed-section">
+            <div class="section-header">
+                <h2>🔧 Ön İşlem Sonrası Kod</h2>
+                <button class="btn btn-small" onclick="copyProcessedCode()">
+                    <span class="icon">📋</span> Kopyala
+                </button>
+            </div>
+            <pre id="processedCode" class="code-output"></pre>
+        </div>
+
+        <footer>
+            <p>DFA Tabanlı Lexical Analyzer | Deterministik Sonlu Otomat</p>
+        </footer>
+    </div>
+
+    <script src="tokenizer.js"></script>
+    <script src="preprocessor.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
+
